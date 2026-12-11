@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A clean, simple task manager built and deployed with GitHub Actions CI/CD.">
+  <title>TaskFlow — Make today count</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="TaskFlow home"><span class="brand-mark">✓</span> taskflow</a>
+      <span class="status"><span class="status-dot"></span> Your day, in focus</span>
+    </header>
+
+    <section class="hero" id="top">
+      <p class="eyebrow">A LITTLE MORE ORGANIZED</p>
+      <h1>Make today<br><span>count.</span></h1>
+      <p class="hero-copy">Clear your mind. Capture what matters. One task at a time.</p>
+    </section>
+
+    <section class="task-panel" aria-labelledby="tasks-heading">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+          <h2 id="tasks-heading">My tasks</h2>
+        </div>
+        <div class="task-total"><strong id="total-count">0</strong><span>total</span></div>
+      </div>
+
+      <form class="add-form" id="task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" type="text" maxlength="120" placeholder="What needs to get done?" autocomplete="off" required>
+        <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Add task</button>
+      </form>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+        <button type="button" id="clear-completed" class="clear-button" disabled>Clear completed</button>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+      <div id="empty-state" class="empty-state">
+        <span class="empty-icon" aria-hidden="true">✦</span>
+        <strong>Nothing on your list yet</strong>
+        <span>Add a task above and make it happen.</span>
+      </div>
+
+      <footer class="panel-footer">
+        <span><strong id="remaining-count">0</strong> remaining</span>
+        <span><strong id="completed-count">0</strong> completed</span>
+      </footer>
+    </section>
+
+    <footer class="site-footer">Built with focus <span>·</span> Delivered with GitHub Actions</footer>
+  </main>
+</body>
+</html>

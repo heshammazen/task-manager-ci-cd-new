@@ -1,0 +1,14 @@
+{
+  "name": "task-manager-ci-cd",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A simple Task Manager demonstrating CI/CD with GitHub Actions and GitHub Pages.",
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
